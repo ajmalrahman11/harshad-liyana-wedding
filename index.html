@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshad & Liyana Wedding</title>
+<meta name="claude:search" content="A wedding invitation card for Sayed Harshad and Liyana on Sunday 27 December 2026. It shows the family's invitation, the couple's names on an ivory card with drawn pampas feathers, a live countdown to the wedding, and the date, time and venue with a button to open the location in Maps. Also called an e-invite or digital wedding card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Old+Standard+TT:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tender, formal, quiet — a printed Kerala wedding card, lots of air.
+IDEA: the card itself: a gold-framed family note, then an ivory card stock with pampas plumes.
+PICTURE: hand-drawn SVG pampas feathers drifting across the couple's card corners.
+COLOUR and TYPE: warm cream ground, ivory card, gold rule, maroon accent; EB Garamond, Pinyon Script, Old Standard TT, Montserrat labels.
+LAYOUT: one centred 440px column: note, card, countdown, details with Maps button.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff6ec,#18130f);--card:light-dark(#fffdf9,#231c17);--ink:light-dark(#161412,#f4ead9);
+  --soft:light-dark(#3f3a35,#d9ccb8);--mute:light-dark(#6d655c,#b3a691);--rule:light-dark(#b9b1a6,#5c5045);
+  --gold1:#d2ae5a;--gold2:#8f6516;--wine:light-dark(#6b1d26,#9a3340);--shadow:light-dark(rgba(80,55,30,.14),rgba(0,0,0,.5));
+  --plumeA:light-dark(#c8a888,#9c8269);--plumeB:light-dark(#a8787a,#8a6064)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.page{max-width:440px;margin:0 auto;padding:16px 16px 72px}
+.scr{font-family:"Pinyon Script",cursive;font-weight:400}
+
+/* family note with gold frame fading out */
+.note{position:relative;text-align:center;padding:52px 22px 40px}
+.note::before{content:"";position:absolute;inset:0 0 auto 0;height:100%;padding:1.3px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold1) 50%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.note::after{content:"";position:absolute;left:0;right:0;top:0;height:1.3px;background:linear-gradient(90deg,var(--gold1),var(--gold2) 25%,var(--gold1) 50%,var(--gold2) 75%,var(--gold1))}
+.note p{margin:0}
+.bless{font-size:20px}
+.note .scr{font-size:24px;color:var(--soft);margin-top:2px!important}
+.parents{margin-top:18px!important;font-size:18px;line-height:1.3}
+.parents b{font-weight:500;display:block;margin-bottom:4px}
+.parents,.wish{text-wrap:balance}
+.wish{margin-top:14px!important;font-size:16px;line-height:1.35;color:var(--soft)}
+
+/* couple card */
+.card{position:relative;overflow:hidden;background:var(--card);box-shadow:0 2px 14px var(--shadow);text-align:center}
+.couple{margin-top:20px;padding:110px 26px 110px;min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.plumes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.couple>*:not(svg){position:relative}
+.joy{font-style:italic;font-size:15px;letter-spacing:.06em;color:var(--soft)}
+.joy::after{content:"";display:block;width:80px;height:1px;background:var(--rule);margin:12px auto 26px}
+.name{font-size:clamp(23px,6.6vw,28px);letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin:0;line-height:1.15}
+.with{font-size:32px;line-height:1;margin:8px 0 10px;color:var(--soft)}
+.invite{margin-top:26px;font-size:15.5px;letter-spacing:.1em;line-height:1.7;text-transform:uppercase}
+.invite i{text-transform:none;letter-spacing:.02em}
+.when{margin-top:20px;font-size:14px;letter-spacing:.12em;line-height:1.8;color:var(--soft)}
+
+/* countdown */
+.count{margin-top:32px;padding:34px 18px 32px}
+.lbl{font:500 14px/1.2 Montserrat,system-ui,sans-serif;color:var(--soft);margin:8px 0 0}
+.ico{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.cd div{padding:12px 2px 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cd b{display:block;font:400 clamp(28px,8vw,36px)/1 "Old Standard TT",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.cd span{display:block;margin-top:6px;font:500 10.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cdmsg{margin:18px 0 0;font-style:italic;color:var(--soft)}
+
+/* details */
+.details{margin-top:32px;padding:44px 22px 40px}
+.item+.item{margin-top:48px}
+.big{font:400 22px/1.15 "Old Standard TT",Georgia,serif;text-transform:uppercase;margin:16px 0 0;font-variant-numeric:lining-nums}
+.big.t{text-transform:none}
+.sub{font:500 10.5px/1.3 Montserrat,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:20px;min-height:44px;padding:0 30px 0 26px;border-radius:999px;background:var(--wine);color:#fff;text-decoration:none;
+  font:600 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 3px 8px rgba(80,20,25,.28);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(80,20,25,.34)}
+.btn:focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+.btn svg{width:16px;height:16px;fill:#fff}
+.foot{text-align:center;margin-top:36px;font-size:24px;color:var(--soft)}
+
+/* gentle reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+@media (max-width:380px){.couple{padding-inline:18px}.invite{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section class="note rv">
+    <p class="bless">With the blessings of Allah</p>
+    <p class="scr">Together with our family,</p>
+    <p class="parents"><b>Mr. KKS Hussain Thangal &amp; Mrs. Khairunisa</b>
+      warmly invite you to grace the joyous occasion of the wedding of our beloved son.</p>
+    <p class="wish">Your esteemed presence and heartfelt blessings will make this special day even more memorable and cherished</p>
+  </section>
+
+  <section class="card couple rv" aria-label="The couple">
+    <svg class="plumes" id="plumes" aria-hidden="true"></svg>
+    <div class="joy">with joy</div>
+    <h1 class="name">Sayed Harshad</h1>
+    <div class="with scr">with</div>
+    <h1 class="name">Liyana</h1>
+    <p class="invite">Invite <i>you to</i> join them<br><i>at</i> the celebration of their wedding</p>
+    <p class="when">SUNDAY, DECEMBER 27, 2026<br>11:00 AM – 3:00 PM</p>
+  </section>
+
+  <section class="card count rv" aria-label="Countdown">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>
+    <p class="lbl">Counting down to the big day</p>
+    <div class="cd" id="cd" aria-live="off">
+      <div><b id="d">–</b><span>Days</span></div>
+      <div><b id="h">–</b><span>Hours</span></div>
+      <div><b id="m">–</b><span>Minutes</span></div>
+      <div><b id="s">–</b><span>Seconds</span></div>
+    </div>
+    <p class="cdmsg" id="cdmsg" hidden></p>
+  </section>
+
+  <section class="card details rv" aria-label="Wedding details">
+    <div class="item">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <p class="lbl">Date</p>
+      <p class="big">27 December 2026</p>
+      <p class="sub">Sunday</p>
+    </div>
+    <div class="item">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <p class="lbl">Time</p>
+      <p class="big t">11:00 AM – 3:00 PM</p>
+    </div>
+    <div class="item">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+      <p class="lbl">Venue</p>
+      <p class="big">Presidency Convention Centre</p>
+      <p class="sub">Poopalam, Kerala</p>
+      <a class="btn" href="https://maps.app.goo.gl/Ku5e9DYvvvK2FgC58?g_st=iwb" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        View location
+      </a>
+    </div>
+  </section>
+
+  <p class="foot scr rv">We look forward to celebrating with you</p>
+</main>
+
+<script>
+{
+  /* ---- pampas plumes, drawn once and reused ---- */
+  const svg = document.getElementById('plumes');
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const plume = () => {
+    // stem: gentle curve from (0,0) up to (18,-300)
+    const P = t => [18 * t * t, -300 * t];
+    let out = `<path d="M0 0Q2 -150 18 -300" stroke="var(--plumeA)" stroke-width="1.2" fill="none" opacity=".8"/>`;
+    const N = 230;
+    for (let i = 0; i < N; i++) {
+      const t = 0.04 + 0.96 * (i / N);
+      const [x, y] = P(t);
+      const env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 0.75);
+      for (const side of [-1, 1]) {
+        const L = (16 + 62 * env) * (0.75 + rnd() * 0.5);
+        const a = (side < 0 ? -Math.PI * 0.5 - 0.62 : -Math.PI * 0.5 + 0.62) + (rnd() - 0.5) * 0.35;
+        const ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L;
+        const cx = x + Math.cos(a) * L * 0.5 + side * 4, cy = y + Math.sin(a) * L * 0.5 + 6;
+        const col = rnd() < 0.55 ? 'var(--plumeA)' : 'var(--plumeB)';
+        out += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${col}" stroke-width="${(0.5 + rnd() * 0.7).toFixed(2)}" fill="none" opacity="${(0.28 + rnd() * 0.45).toFixed(2)}"/>`;
+      }
+    }
+    return out;
+  };
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W) return;
+    // [x, y, rotate deg, scale]
+    const spots = [
+      [-30, 150, 58, 0.95],
+      [W - 6, 26, -150, 0.38],
+      [W + 30, H - 40, -122, 0.95],
+      [6, H - 20, 30, 0.38]
+    ];
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = `<defs><g id="pl">${plume()}</g></defs>` +
+      spots.map(([x, y, r, s]) => `<use href="#pl" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`).join('');
+  };
+  draw();
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+
+  /* ---- countdown to 27 Dec 2026, 11:00 AM India time ---- */
+  const start = new Date('2026-12-27T11:00:00+05:30').getTime();
+  const end = new Date('2026-12-27T15:00:00+05:30').getTime();
+  const el = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = Date.now(), msg = el('cdmsg');
+    if (now >= start) {
+      el('cd').hidden = true; msg.hidden = false;
+      msg.textContent = now < end ? 'The celebration is happening now — join us!' : 'Thank you for celebrating with us.';
+      return;
+    }
+    let s = Math.floor((start - now) / 1000);
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60); s -= m * 60;
+    el('d').textContent = d; el('h').textContent = pad(h); el('m').textContent = pad(m); el('s').textContent = pad(s);
+  };
+  tick(); setInterval(tick, 1000);
+
+  /* ---- reveal on scroll ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(n => io.observe(n));
+  setTimeout(() => document.querySelectorAll('.rv').forEach(n => n.classList.add('in')), 2500);
+}
+</script>
+</body>
+</html>
