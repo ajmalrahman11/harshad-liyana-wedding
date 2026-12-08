@@ -228,6 +228,51 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",
   document.querySelectorAll('.rv').forEach(n => io.observe(n));
   setTimeout(() => document.querySelectorAll('.rv').forEach(n => n.classList.add('in')), 2500);
 }
+
+  
+/* ---- automatic invitation scroll ---- */
+(() => {
+  // Respect accessibility preferences
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let autoScrollStarted = false;
+  let userInteracted = false;
+  let animationFrame;
+
+  const speed = 0.35; // pixels per frame (approx. 21px/sec at 60fps)
+
+  const stopAutoScroll = () => {
+    userInteracted = true;
+    cancelAnimationFrame(animationFrame);
+  };
+
+  // Stop permanently on any user interaction
+  ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'].forEach(event => {
+    window.addEventListener(event, stopAutoScroll, { passive: true, once: true });
+  });
+
+  const scrollPage = () => {
+    if (userInteracted) return;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (window.scrollY >= maxScroll - 2) return;
+
+    window.scrollBy(0, speed);
+    animationFrame = requestAnimationFrame(scrollPage);
+  };
+
+  // Give the invitation time to load before starting
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (!userInteracted && !autoScrollStarted) {
+        autoScrollStarted = true;
+        scrollPage();
+      }
+    }, 2500);
+  }, { once: true });
+})();
+
 </script>
 </body>
 </html>
