@@ -230,49 +230,62 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",
 }
 
   
+
 /* ---- automatic invitation scroll ---- */
 (() => {
-  // Respect accessibility preferences
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let autoScrollStarted = false;
-  let userInteracted = false;
-  let animationFrame;
+  let stopped = false;
+  let frameId = null;
+  let lastTime = null;
 
-  const speed = 0.35; // pixels per frame (approx. 21px/sec at 60fps)
+  const speed = 22; // pixels per second
+  const startDelay = 2500;
 
-  const stopAutoScroll = () => {
-    userInteracted = true;
-    cancelAnimationFrame(animationFrame);
-  };
+  function stopScroll() {
+    stopped = true;
+    if (frameId !== null) {
+      cancelAnimationFrame(frameId);
+    }
+  }
 
-  // Stop permanently on any user interaction
+  // Stop permanently when the guest interacts
   ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'].forEach(event => {
-    window.addEventListener(event, stopAutoScroll, { passive: true, once: true });
+    window.addEventListener(event, stopScroll, { passive: true, once: true });
   });
 
-  const scrollPage = () => {
-    if (userInteracted) return;
+  function autoScroll(timestamp) {
+    if (stopped) return;
 
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (lastTime === null) lastTime = timestamp;
 
-    if (window.scrollY >= maxScroll - 2) return;
+    const elapsed = Math.min(timestamp - lastTime, 50);
+    lastTime = timestamp;
 
-    window.scrollBy(0, speed);
-    animationFrame = requestAnimationFrame(scrollPage);
-  };
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
 
-  // Give the invitation time to load before starting
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      if (!userInteracted && !autoScrollStarted) {
-        autoScrollStarted = true;
-        scrollPage();
-      }
-    }, 2500);
-  }, { once: true });
+    if (window.scrollY >= maxScroll - 1) {
+      stopped = true;
+      return;
+    }
+
+    window.scrollTo(0, Math.min(
+      window.scrollY + (speed * elapsed / 1000),
+      maxScroll
+    ));
+
+    frameId = requestAnimationFrame(autoScroll);
+  }
+
+  // Start automatically
+  setTimeout(() => {
+    if (!stopped) {
+      frameId = requestAnimationFrame(autoScroll);
+    }
+  }, startDelay);
+
 })();
-
 </script>
 </body>
 </html>
